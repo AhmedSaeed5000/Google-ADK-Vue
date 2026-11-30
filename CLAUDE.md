@@ -24,6 +24,7 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
   - **8501**: ADK quickstart agent (backend/main.py)
   - **8502**: page agents: frontend tools (backend/pages_tools.py)
   - **8504**: page agents: generative UI (backend/pages_genui.py)
+  - **8505**: the Vue quickstart's own server.ts (BuiltInAgent; doc 8200), quickstart route only
   - **8506**: page agents: shared state, HITL, agent capabilities (backend/pages_interact.py)
 - Keys: `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
 - Ports 5173 / 8200 / 8000 overridden; one CopilotRuntime per path prefix (`/<page>/api/copilotkit`) on 8500.
