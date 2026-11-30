@@ -71,11 +71,18 @@ const NOISE = /favicon|analytics|posthog|segment|sentry|__nextjs_original-stack-
  */
 const OVERLAY_JS = String.raw`(() => {
   var clip = function (s) { return String(s || '').replace(/\s+/g, ' ').trim().slice(0, 300); };
+  // An element is shown when it has a box inside the viewport and is not hidden by display,
+  // visibility or opacity (the Next.js overlay keeps its collapsed dialog in the DOM).
+  var shown = function (el) {
+    if (!el || (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true }))) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+  };
   var visibleText = function (root) {
     var out = '', w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
     while ((n = w.nextNode())) {
-      var tag = n.parentElement && n.parentElement.tagName;
-      if (tag !== 'STYLE' && tag !== 'SCRIPT') out += ' ' + n.textContent;
+      var el = n.parentElement;
+      if (el && el.tagName !== 'STYLE' && el.tagName !== 'SCRIPT' && shown(el)) out += ' ' + n.textContent;
     }
     return out;
   };
@@ -91,9 +98,9 @@ const OVERLAY_JS = String.raw`(() => {
       var named = el.getAttribute('role') === 'dialog' || el.getAttributeNames().some(function (a) { return /^data-nextjs-(dialog|error-overlay|container-errors)/.test(a); });
       if (!named) continue;
       var b = el.getBoundingClientRect();
-      if (b.width > 200 && b.height > 100) dialog = el;
+      if (b.width > 200 && b.height > 100 && shown(el)) dialog = el;
     }
-    if (dialog) return 'next.js overlay: ' + clip(dialog.innerText || visibleText(dialog));
+    if (dialog) return 'next.js overlay: ' + clip(visibleText(dialog) || dialog.innerText);
     var text = visibleText(root);
     var m = /(Unhandled Runtime Error|Failed to compile|Module not found|Build Error|Runtime Error|Server Error|Recoverable Error|Call Stack)/i.exec(text);
     if (m) return 'next.js overlay: ' + clip(text.slice(m.index, m.index + 300));
