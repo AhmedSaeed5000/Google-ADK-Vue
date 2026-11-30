@@ -22,8 +22,8 @@ Stack: @copilotkit/vue 1.90.0, @copilotkit/runtime 1.90.0 (CI installs npm lates
 
 ### [Render agent state in your app](https://docs.copilotkit.ai/vue/google-adk/shared-state/rendering-in-app)
 **#4 No agent writes the canvas's items.**
-- **Doc:** "Ask the agent to mark the prototype item as done. The item's `data-done` changes to `true` on the canvas without a page reload." The page shows only the Vue canvas (`Canvas.vue`, items with `done`) and calls the agent "the same agent" as Shared State; no agent or tool is shown.
-- **Result:** no agent on this page or on Shared State has a tool that writes `items` (Shared State's writes `notes`), so the item never flips; the toggling tool isn't wired anywhere.
+- **Doc:** "Ask the agent to mark the prototype item as done. The item's `data-done` changes to `true` on the canvas without a page reload." The page shows only the Vue canvas (`Canvas.vue`, items with `done`, `setState` for clicks) and links [Shared state](/vue/shared-state); no agent or tool that writes `items` is shown here or there.
+- **Result:** the only agent the reader can reach (Shared State's) has a `set_notes` tool writing `notes`, nothing that writes `items`, so the item never flips; the toggling tool isn't wired anywhere.
 
 ### [Agent Read-Only Context](https://docs.copilotkit.ai/vue/google-adk/shared-state/agent-readonly)
 **#5 The ADK agent never sees the context.**
@@ -32,7 +32,7 @@ Stack: @copilotkit/vue 1.90.0, @copilotkit/runtime 1.90.0 (CI installs npm lates
 
 ### [Sub-agents](https://docs.copilotkit.ai/vue/google-adk/multi-agent/subagents)
 **#7 The delegation log, the page's main feature, has no Vue code.**
-- **Doc:** subtitle "Decompose work across multiple specialized agents with a visible delegation log."; the code tells the frontend to subscribe to `state["delegations"]`, but the page's only code is `pip install ag-ui-adk` and two versions of `subagents_agent.py`. No Vue snippet anywhere.
+- **Doc:** subtitle "Decompose work across multiple specialized agents with a visible delegation log."; the agent code says the frontend subscribes to `state["delegations"]`. The page's snippets are `pip install ag-ui-adk` and two versions of `subagents_agent.py`; the only frontend files on the rendered page are Next.js (`src/app/demos/subagents/page.tsx`, `delegation-log.tsx`). No Vue code.
 - **Result:** the supervisor replies in chat, but no delegation log shows; a Vue reader has nothing to render it with.
 
 ### [Readables](https://docs.copilotkit.ai/vue/google-adk/agent-app-context)

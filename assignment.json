@@ -491,20 +491,6 @@
    "excluded": "Intelligence: AG-UI streams / thread history import for ADK sessions; out of scope (QA-RULES §9)"
   },
   {
-   "id": "deploy-langsmith",
-   "label": "LangSmith Platform",
-   "kind": "guide",
-   "group": "Agent Development Kit (ADK)",
-   "child": true,
-   "docPath": "deploy-langsmith",
-   "reachable": "sidebar",
-   "status": "N/A",
-   "findings": [],
-   "notes": [],
-   "links": [],
-   "excluded": "Deploy page: out of scope (QA-RULES §9)"
-  },
-  {
    "id": "inspector",
    "label": "Inspector",
    "kind": "guide",
