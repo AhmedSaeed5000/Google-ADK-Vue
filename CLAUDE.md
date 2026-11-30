@@ -20,15 +20,15 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
 
 - Ports (never 3000 / 8000):
   - **5150**: frontend (Vite)
-  - **8500**: runtime (my-copilot-app/server.openai.ts, one runtime per path prefix)
-  - **8501**: agent for the guide pages (backend/main.py)
-  - **8502**: page agents: chat (backend/pages_chat.py)
-  - **8504**: page agents: generative UI (backend/genui/app.py)
-  - **8505**: the Vue quickstart's own server.ts (quickstart route only)
-  - **8506**: page agents: shared state, HITL, sub-agents (backend/interact/app.py)
+  - **8500**: runtime (my-copilot-app/server.runtime.ts, one runtime per path prefix)
+  - **8501**: ADK quickstart agent (backend/main.py)
+  - **8502**: page agents: frontend tools (backend/pages_tools.py)
+  - **8504**: page agents: generative UI (backend/pages_genui.py)
+  - **8506**: page agents: shared state, HITL, agent capabilities (backend/pages_interact.py)
 - Keys: `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
-- The doc's ports 5173 / 8200 / 8000 are overridden. Page agents take 8132–8139; the runtime is one CopilotRuntime per path prefix (`/<page>/api/copilotkit`).
-- The Vue quickstart has no Vue steps or Python agent (FINDINGS #1): the runtime's `HttpAgent`s (`default`, `openai_agent`) and the agents behind them are harness wiring; the finding stands.
+- Ports 5173 / 8200 / 8000 overridden; one CopilotRuntime per path prefix (`/<page>/api/copilotkit`) on 8500.
+- The Vue quickstart has no ADK agent: runtime HttpAgents and the ADK quickstart's main.py are harness wiring.
+- No Google key: every ADK agent runs on OpenAI gpt-6-luna via LiteLlm.
 - Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`).
 - `vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings.
 - Start everything: `bash start-all.sh`. Recorder: `autorecorder/` (`npm run record -- --pages=<id>`, `doctor`); `autorecorder/core/` is generated, never edited here.
