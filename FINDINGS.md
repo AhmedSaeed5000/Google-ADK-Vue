@@ -5,11 +5,6 @@ Stack: @copilotkit/vue 1.90.0, @copilotkit/runtime 1.90.0 (CI installs npm lates
 
 ## Dev blockers
 
-### [Quickstart](https://docs.copilotkit.ai/vue/google-adk)
-**#1 The Vue quickstart never connects an ADK agent.**
-- **Doc:** the sidebar's Quickstart for Google ADK in the Vue docs is the generic Vue quickstart: `server.ts` registers `default: new BuiltInAgent({ model: "openai:gpt-6-luna", ... })`. Its callout says "If you already have a LangGraph, CrewAI, Mastra, ADK, Pydantic AI, or other agent, use your framework's quickstart for the runtime wiring so it registers your agent instead" (no link). No `HttpAgent`, no `ag_ui_adk` / `ADKAgent` endpoint anywhere on the page.
-- **Result:** the chat works, but it talks to CopilotKit's BuiltInAgent, never to an ADK agent. **Confirmed by harness:** every other page runs on `my-copilot-app/server.runtime.ts` (`HttpAgent` to the ADK quickstart's `main.py`: `ADKAgent` + `add_adk_fastapi_endpoint`), which a Vue reader has to find on another framework's quickstart.
-
 ### [State Rendering](https://docs.copilotkit.ai/vue/google-adk/generative-ui/state-rendering)
 **#3 The UI reads state keys the agent never writes.**
 - **Doc:** `type ResearchState = { status?: string; draft?: string; completed?: number; total?: number };` and `<article v-if="state.draft">`, while the page's agent (`shared_state_streaming_agent.py`) only has `write_document`, which sets `tool_context.state["document"]`.
@@ -47,6 +42,7 @@ Stack: @copilotkit/vue 1.90.0, @copilotkit/runtime 1.90.0 (CI installs npm lates
 
 ## Minor notes
 
+- **#1** Quickstart (team doc ⚠️ Working; filmed as ✅ by user decision 2026-12-02): the page is the generic Vue starter (`server.ts` registers a `BuiltInAgent`); no `HttpAgent` / `ADKAgent` wiring, so the chat never reaches an ADK agent. The harness's other pages use the ADK quickstart's `main.py`.
 - **#2** Frontend Tools, Components as Tools, Governed Action Approval UI, WebMCP, MCP Apps: no agent shown; an ADK `LlmAgent` only gets browser tools with `AGUIToolset()` (from the ADK Frontend Tools page). Harness: `backend/agent_frontend_tools.py`.
 - **#8** HITL, State Streaming, State Rendering, Shared State, Sub-agents: the agents import `agents.shared_chat` (`get_model`, `stop_on_terminal_text`), never shown on the Vue pages.
 - **#9** Tool Call Rendering: only the `get_weather` tool is shown, no agent; `WeatherToolCard` reads `parameters.city` but the tool argument is `location` (empty heading).

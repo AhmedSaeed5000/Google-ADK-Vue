@@ -26,12 +26,12 @@
    "child": false,
    "docPath": "",
    "reachable": "sidebar",
-   "status": "⚠️",
+   "status": "✅",
    "findings": [
     1
    ],
    "notes": [
-    "Issue: Vue quickstart only sets up BuiltInAgent; no ADK agent or wiring anywhere."
+    "Note (team doc ⚠️ Working; filmed as ✅ by user decision 2026-12-02): Vue quickstart only sets up BuiltInAgent; no ADK agent or wiring anywhere."
    ],
    "links": [],
    "probed": false
