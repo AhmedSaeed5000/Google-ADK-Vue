@@ -31,3 +31,12 @@ What each `drift.mjs --sync` took into the snapshot (newest first).
 - vs-code-extension: NEW new (+125 / -0)
 - inspector: NEW new (+360 / -0)
 - sidebar: baseline saved (29 pages)
+
+## 2026-12-10 (, inspector, shared-state, shared-state/agent-readonly, shared-state/streaming, webmcp)
+
+- shared-state/agent-readonly: LOW prose (+1 / -1)
+- (root): LOW prose (+1 / -1)
+- shared-state: LOW prose (+1 / -1)
+- webmcp: HIGH code, structure (+144 / -75)
+- shared-state/streaming: LOW prose (+1 / -1)
+- inspector: LOW prose (+11 / -6)

@@ -1,6 +1,6 @@
 {
  "root": "vue/google-adk",
- "savedAt": "2026-11-30",
+ "savedAt": "2026-12-10",
  "pages": {
   "/vue/google-adk": [
    "/vue/google-adk/backend/copilot-runtime",
@@ -55,6 +55,7 @@
    "/vue/google-adk/backend/runtime-endpoints",
    "/vue/google-adk/frontend-tools",
    "/vue/google-adk/headless-threads",
+   "/vue/google-adk/intelligence/learned-skills",
    "/vue/google-adk/intelligence/overview",
    "/vue/google-adk/intelligence/quickstart",
    "/vue/google-adk/learning",
