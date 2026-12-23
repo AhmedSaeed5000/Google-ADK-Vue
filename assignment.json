@@ -4,8 +4,8 @@
  "repo": "copilotkit-google-adk-vue",
  "docBase": "https://docs.copilotkit.ai/vue/google-adk/",
  "versions": {
-  "@copilotkit/vue": "1.93.0",
-  "@copilotkit/runtime": "1.93.0",
+  "@copilotkit/vue": "1.93.1",
+  "@copilotkit/runtime": "1.93.1",
   "@ag-ui/client": "1.0.5",
   "vue": "3.5.47",
   "vite": "8.4.2",

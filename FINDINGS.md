@@ -1,7 +1,7 @@
 # Findings: CopilotKit docs, Google ADK (Python) + Vue
 
 Open doc defects for https://docs.copilotkit.ai/vue/google-adk (Vue 3 + Vite frontend, Google ADK Python backend over ag-ui-adk), found by following each page verbatim in this harness.
-Stack: @copilotkit/vue 1.93.0, @copilotkit/runtime 1.93.0 (CI installs npm latest), @ag-ui/client 1.0.5, vue 3.5.47, vite 8.4.2; google-adk 2.16.0, ag-ui-adk 0.15.1, litellm 1.113.1, fastapi, uvicorn; Python 3.13, Node 26.7.0, npm 12; Microsoft Windows 11 Pro. Docs: https://docs.copilotkit.ai/vue/google-adk (snapshot 2026-12-10).
+Stack: @copilotkit/vue 1.93.1, @copilotkit/runtime 1.93.1 (CI installs npm latest), @ag-ui/client 1.0.5, vue 3.5.47, vite 8.4.2; google-adk 2.16.0, ag-ui-adk 0.15.1, litellm 1.113.1, fastapi, uvicorn; Python 3.13, Node 26.7.0, npm 12; Microsoft Windows 11 Pro. Docs: https://docs.copilotkit.ai/vue/google-adk (snapshot 2026-12-10).
 
 ## Dev blockers
 
