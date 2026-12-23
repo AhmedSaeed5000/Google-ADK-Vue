@@ -45,7 +45,8 @@ Stack: @copilotkit/vue 1.93.1, @copilotkit/runtime 1.93.1 (CI installs npm lates
 - **#1** Quickstart (team doc ⚠️ Working; filmed as ✅ by user decision 2026-12-02): the page is the generic Vue starter (`server.ts` registers a `BuiltInAgent`); no `HttpAgent` / `ADKAgent` wiring, so the chat never reaches an ADK agent. The harness's other pages use the ADK quickstart's `main.py`.
 - **#2** Frontend Tools, Components as Tools, Governed Action Approval UI, WebMCP, MCP Apps: no agent shown; an ADK `LlmAgent` only gets browser tools with `AGUIToolset()` (from the ADK Frontend Tools page). Harness: `backend/agent_frontend_tools.py`.
 - **#8** HITL, State Streaming, State Rendering, Shared State, Sub-agents: the agents import `agents.shared_chat` (`get_model`, `stop_on_terminal_text`), never shown on the Vue pages.
-- **#9** Tool Call Rendering: only the `get_weather` tool is shown, no agent; `WeatherToolCard` reads `parameters.city` but the tool argument is `location` (empty heading).
+- **#9** Tool Call Rendering: only the `get_weather` tool is shown, no agent; `WeatherToolCard` reads `parameters.city` but the tool argument is `location` (empty heading). CHANGED: the tool argument is `city` (`backend/agents/tool_rendering_common.py`).
+- State Streaming: `streaming_function_call_arguments` is a Gemini feature. HARNESS: this agent runs on the doc's Gemini model (`GOOGLE_API_KEY`); on the harness's OpenAI swap the streamed tool call never ends and the run fails.
 - **#10** WebMCP: `searchOrders()` (the reader's own app function) is never defined; stubbed in the harness.
 - **#13** Prebuilt Components / Threads Drawer: `agent-id` "my-agent" / "support" that nothing registers.
 - **#14** Headless Threads: `server.ts` uses `agent` and `verifyAppSession` without defining them.

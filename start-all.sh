@@ -7,7 +7,7 @@
 #   8500 runtime (my-copilot-app/server.runtime.ts; doc: 8200), one runtime per path prefix
 #   8505 the Vue quickstart's own server.ts (BuiltInAgent; doc: 8200), used by the quickstart route only
 #   5150 Vite (doc: 5173)
-# Keys: backend/.env (OPENAI_API_KEY; every ADK agent runs on OpenAI via LiteLlm), my-copilot-app/.env.intelligence
+# Keys: backend/.env (OPENAI_API_KEY; GOOGLE_API_KEY for State Streaming, on Gemini), my-copilot-app/.env.intelligence
 # (CPK_INTELLIGENCE_API_KEY, threads pages). Names in .env.example.
 cd "$(dirname "$0")"
 mkdir -p logs

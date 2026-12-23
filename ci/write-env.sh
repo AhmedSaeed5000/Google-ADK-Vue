@@ -5,3 +5,6 @@
 set -eu
 [ -n "${OPENAI_API_KEY:-}" ] || echo "::warning::secret OPENAI_API_KEY is not set; the doc agents will fail"
 printf 'OPENAI_API_KEY=%s\n' "$OPENAI_API_KEY" > backend/.env
+# The State Streaming agent runs on the doc's Gemini model: it needs GOOGLE_API_KEY.
+[ -n "${GOOGLE_API_KEY:-}" ] || echo "::warning::secret GOOGLE_API_KEY is not set; State Streaming will fail"
+printf 'GOOGLE_API_KEY=%s\n' "${GOOGLE_API_KEY:-}" >> backend/.env

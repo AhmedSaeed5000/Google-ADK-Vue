@@ -26,11 +26,11 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
   - **8504**: page agents: generative UI (backend/pages_genui.py)
   - **8505**: the Vue quickstart's own server.ts (BuiltInAgent; doc 8200), quickstart route only
   - **8506**: page agents: shared state, HITL, agent capabilities (backend/pages_interact.py)
-- Keys: `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
+- Keys: `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`, `GOOGLE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
 - Ports 5173 / 8200 / 8000 overridden; one CopilotRuntime per path prefix (`/<page>/api/copilotkit`) on 8500.
 - The Vue quickstart has no ADK agent: runtime HttpAgents and the ADK quickstart's main.py are harness wiring.
-- No Google key: every ADK agent runs on OpenAI gpt-6-luna via LiteLlm.
-- Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`).
+- The ADK agents run on OpenAI gpt-6-luna via LiteLlm, except State Streaming, which runs on the doc's Gemini with `GOOGLE_API_KEY`.
+- Env files: `backend/.env` (`OPENAI_API_KEY`, `GOOGLE_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`).
 - `vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings.
 - Start everything: `bash start-all.sh`. Recorder: `autorecorder/` (`npm run record -- --pages=<id>`, `doctor`); `autorecorder/core/` is generated, never edited here.
 - `assignment.json` is the single record per page: status, findings, and for a working page its clip.
